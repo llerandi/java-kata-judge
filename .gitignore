@@ -1,0 +1,24 @@
+# Compiled output
+*.class
+out/
+build/
+tmp/
+
+# Progress tracker (local state, not committed)
+.progress
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# JUnit jar (users download their own)
+lib/*.jar
