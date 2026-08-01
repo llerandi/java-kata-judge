@@ -5,8 +5,9 @@
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)
-![CI](https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yaml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
+[![Docs](https://img.shields.io/badge/docs-live-blue?style=for-the-badge)](https://llerandi.github.io/java-kata-judge/)
 
 A local kata judge for Java. Point it at a kata directory with a solution and JUnit tests, and it compiles both, runs the tests, and shows a clear pass/fail report. Tracks your progress across katas. Compatible with CI via strict mode.
 
@@ -212,7 +213,24 @@ echo $?  # 0 if all pass, 1 if any fail
 
 ## CI pipeline
 
-Every push to `main` or `dev`, and every pull request targeting `main`, triggers the CI pipeline defined in `.github/workflows/ci.yaml`. It runs on Ubuntu, macOS, and Windows in parallel. Each job installs JDK 21, downloads the JUnit jar, and runs all katas in strict mode.
+Every push to `main` or `dev`, and every pull request targeting `main`, triggers the CI pipeline defined in `.github/workflows/ci.yaml`. It runs on Ubuntu, macOS, and Windows in parallel. Each job installs JDK 21, downloads the JUnit jar, and runs the test suite via `test.sh` or `test.bat`.
+
+---
+
+## Testing
+
+To run the test suite locally:
+
+```bash
+# Linux and macOS
+chmod +x test.sh
+./test.sh
+
+# Windows
+test.bat
+```
+
+The tests cover the judge infrastructure: passing kata exits 0, failing kata exits 1 with `--strict`, failing kata exits 0 without `--strict`, and missing directory exits non-zero. The same suite runs automatically on every push via the CI pipeline.
 
 ---
 
@@ -231,22 +249,53 @@ Every push to `main` or `dev`, and every pull request targeting `main`, triggers
 java-kata-judge/
 ├── .github/
 │   └── workflows/
-│       └── ci.yaml                  # GitHub Actions CI pipeline
+│       ├── ci.yaml                  # CI pipeline - Linux, macOS, Windows
+│       └── pages.yaml               # GitHub Pages deployment
+├── docs/
+│   └── index.html                   # GitHub Pages site
 ├── katas/
 │   ├── 01-fizzbuzz/
-│   │   ├── Solution.java           # Implementation stub
-│   │   └── SolutionTest.java       # JUnit 5 tests
+│   │   ├── Solution.java            # Implementation stub
+│   │   └── SolutionTest.java        # JUnit 5 tests
 │   └── 02-palindrome/
 │       ├── Solution.java
 │       └── SolutionTest.java
 ├── lib/
 │   └── junit-platform-console-standalone-*.jar  # Not committed
+├── tests/
+│   ├── passing/
+│   │   ├── Solution.java            # CI fixture: correct implementation
+│   │   └── SolutionTest.java
+│   └── failing/
+│       ├── Solution.java            # CI fixture: intentionally wrong
+│       └── SolutionTest.java
 ├── .gitattributes
 ├── .gitignore
-├── judge.bat                       # Windows script
-├── judge.sh                        # Linux and macOS script
+├── judge.bat                        # Windows script
+├── judge.sh                         # Linux and macOS script
+├── test.bat                         # Test suite for Windows
+├── test.sh                          # Test suite for Linux and macOS
 └── README.md
 ```
+
+---
+
+## ROADMAP
+
+- [x] `judge.sh` for Linux and macOS
+- [x] `judge.bat` for Windows
+- [x] JUnit 5 standalone integration - no Maven, no Gradle
+- [x] `--strict` mode - CI-compatible exit code
+- [x] `--all` mode - run every kata in one command
+- [x] Progress tracker - `.progress` file, survives between runs
+- [x] CI pipeline - Ubuntu, macOS, and Windows in parallel
+- [x] Sample katas - 01-fizzbuzz, 02-palindrome
+- [x] GitHub Pages documentation site
+- [ ] More katas - reverse string, two sum, roman numerals, ...
+- [ ] `--list` flag - show all katas with their current status
+- [ ] `--reset` flag - clear the `.progress` file
+- [ ] Watch mode - rerun tests automatically on file save
+- [ ] ANSI color output on Windows via VT100
 
 ---
 
