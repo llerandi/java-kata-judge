@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>java-kata-judge</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --surface:   #161b22;
+      --border:    #30363d;
+      --text:      #c9d1d9;
+      --muted:     #8b949e;
+      --accent:    #58a6ff;
+      --green:     #3fb950;
+      --red:       #f85149;
+      --yellow:    #d29922;
+      --orange:    #e3b341;
+      --code-bg:   #1f2428;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    header h1 span { color: var(--accent); }
+
+    header p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .badges img { height: 28px; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.85; text-decoration: none; }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child { border-bottom: none; }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 24px 0 8px;
+    }
+
+    p { margin-bottom: 16px; color: var(--muted); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Terminal */
+    .terminal {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+
+    .terminal-bar {
+      background: var(--surface);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-red   { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green  { background: #27c93f; }
+
+    .terminal-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .terminal-body {
+      padding: 20px 24px;
+      font-family: "SF Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .terminal-body pre { white-space: pre; }
+
+    .t-prompt  { color: var(--green); }
+    .t-cmd     { color: var(--text); }
+    .t-ok      { color: var(--green); font-weight: bold; }
+    .t-fail    { color: var(--red); font-weight: bold; }
+    .t-done    { color: var(--green); }
+    .t-empty   { color: var(--muted); }
+    .t-muted   { color: var(--muted); }
+    .t-accent  { color: var(--accent); }
+
+    /* Code inline */
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-family: "SF Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.85em;
+    }
+
+    /* Steps / features */
+    .steps { display: grid; gap: 24px; margin-top: 24px; }
+
+    .step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-body h3 { margin-top: 8px; color: #fff; }
+    .step-body p  { margin-top: 4px; }
+
+    /* Feature grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .feature-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .feature h3   { margin-top: 0; color: #fff; font-size: 0.95rem; }
+    .feature p    { font-size: 0.875rem; margin-top: 6px; }
+
+    /* Platform list */
+    .platforms {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .platform {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .platform span { font-size: 1.2rem; }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1><span>java</span>-kata-judge</h1>
+    <p>A local kata judge for Java. Runs JUnit 5 tests from the command line - no Maven, no Gradle, no IDE required.</p>
+
+    <div class="badges">
+      <img src="https://img.shields.io/badge/shell_script-%23121011.svg?style=flat-square&logo=gnu-bash&logoColor=white" alt="Shell Script">
+      <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=flat-square&logo=openjdk&logoColor=white" alt="Java">
+      <img src="https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows">
+      <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux">
+      <img src="https://img.shields.io/badge/mac%20os-000000?style=flat-square&logo=macos&logoColor=F0F0F0" alt="macOS">
+      <img src="https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yaml/badge.svg" alt="CI">
+      <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="License: MIT">
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://github.com/llerandi/java-kata-judge">
+        View on GitHub
+      </a>
+      <a class="btn btn-secondary" href="#install">
+        Get started
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="what">
+    <div class="container">
+      <h2>What is it?</h2>
+      <p>java-kata-judge wraps <code>javac</code> and the JUnit Platform Console Standalone jar into a single command. Point it at a kata directory, and it compiles <code>Solution.java</code> and <code>SolutionTest.java</code>, runs the tests, and shows a clear report.</p>
+      <p>It tracks completed katas in a <code>.progress</code> file and supports strict mode (<code>--strict</code>) to integrate with CI pipelines. The companion tool <a href="https://github.com/llerandi/java-runner">java-runner</a> compiles and runs single Java files without any project structure.</p>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-yellow"></div>
+          <div class="dot dot-green"></div>
+          <div class="terminal-title">bash</div>
+        </div>
+        <div class="terminal-body"><pre><span class="t-prompt">$</span> <span class="t-cmd">./judge.sh katas/01-fizzbuzz</span>
+
+<span class="t-accent">Kata: 01-fizzbuzz</span>
+<span class="t-muted">--------------------------------------------------</span>
+<span class="t-muted">Compiling...</span>
+<span class="t-ok">Compiled successfully</span>
+<span class="t-muted">Running tests...</span>
+
+  <span class="t-ok">PASS</span>  returnsFizzForMultipleOfThree()
+  <span class="t-ok">PASS</span>  returnsBuzzForMultipleOfFive()
+  <span class="t-ok">PASS</span>  returnsFizzBuzzForMultipleOfBoth()
+  <span class="t-ok">PASS</span>  returnsNumberAsString()
+
+<span class="t-muted">--------------------------------------------------</span>
+<span class="t-ok">All 4 test(s) passed</span>
+
+<span class="t-accent">Progress: 1 / 2 kata(s) completed</span>
+<span class="t-muted">--------------------------------------------------</span>
+  <span class="t-done">[DONE]</span>  01-fizzbuzz
+  <span class="t-empty">[    ]</span>  02-palindrome</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Features</h2>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">&#9654;</div>
+          <h3>Single command</h3>
+          <p>Compile and run JUnit 5 tests with one command. No project setup.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#128202;</div>
+          <h3>Progress tracking</h3>
+          <p>A <code>.progress</code> file remembers which katas you have completed.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#9881;</div>
+          <h3>Strict mode</h3>
+          <p><code>--strict</code> exits with code 1 on test failure - CI compatible.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#128260;</div>
+          <h3>Run all at once</h3>
+          <p><code>--all</code> runs every kata in the <code>katas/</code> directory and shows a full summary.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#128296;</div>
+          <h3>No build system</h3>
+          <p>Uses the JUnit Platform Console Standalone jar directly. No Maven, no Gradle.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">&#127760;</div>
+          <h3>Cross-platform</h3>
+          <p>Bash script for Linux and macOS. Batch script for Windows. Same behavior everywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="container">
+      <h2>Installation</h2>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Clone the repository</h3>
+            <div class="terminal">
+              <div class="terminal-body"><pre><span class="t-prompt">$</span> <span class="t-cmd">git clone https://github.com/llerandi/java-kata-judge.git</span>
+<span class="t-prompt">$</span> <span class="t-cmd">cd java-kata-judge</span>
+<span class="t-prompt">$</span> <span class="t-cmd">chmod +x judge.sh</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Download the JUnit jar</h3>
+            <div class="terminal">
+              <div class="terminal-body"><pre><span class="t-prompt">$</span> <span class="t-cmd">mkdir -p lib</span>
+<span class="t-prompt">$</span> <span class="t-cmd">curl -L -o lib/junit-platform-console-standalone-1.10.2.jar \
+    https://repo1.maven.org/maven2/org/junit/platform/\
+junit-platform-console-standalone/1.10.2/\
+junit-platform-console-standalone-1.10.2.jar</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Run your first kata</h3>
+            <div class="terminal">
+              <div class="terminal-body"><pre><span class="t-prompt">$</span> <span class="t-cmd">./judge.sh katas/01-fizzbuzz</span></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top: 24px;">The jar is listed in <code>.gitignore</code> and is not committed to the repository. Windows users: use <code>judge.bat</code> and download the jar with <code>Invoke-WebRequest</code> or your browser.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Kata structure</h2>
+      <p>Each kata lives in its own directory under <code>katas/</code>. The directory must contain exactly two files:</p>
+
+      <div class="terminal">
+        <div class="terminal-body"><pre>katas/
+&#9492;&#9472;&#9472; 01-fizzbuzz/
+    &#9500;&#9472;&#9472; Solution.java      <span class="t-muted"># your implementation</span>
+    &#9492;&#9472;&#9472; SolutionTest.java  <span class="t-muted"># JUnit 5 tests</span></pre>
+        </div>
+      </div>
+
+      <p>The naming convention is <code>NN-kata-name</code> where <code>NN</code> is a zero-padded number. Directories are processed in alphabetical order by <code>--all</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Platforms</h2>
+      <p>The judge runs on all major platforms. The behavior and output are identical - only the script differs.</p>
+      <div class="platforms">
+        <div class="platform"><span>&#x1F427;</span> Linux - <code>judge.sh</code></div>
+        <div class="platform"><span>&#xF8FF;</span> macOS - <code>judge.sh</code></div>
+        <div class="platform"><span>&#x1FA9F;</span> Windows - <code>judge.bat</code></div>
+      </div>
+      <p style="margin-top: 16px;">The CI pipeline runs on Ubuntu, macOS, and Windows in parallel on every push to <code>main</code> or <code>dev</code>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      <a href="https://github.com/llerandi/java-kata-judge">java-kata-judge</a>
+      &nbsp;&middot;&nbsp;
+      MIT License
+      &nbsp;&middot;&nbsp;
+      Companion to <a href="https://github.com/llerandi/java-runner">java-runner</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
