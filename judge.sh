@@ -317,8 +317,8 @@ if [[ ! -d "$KATA_DIR" ]]; then
   exit 1
 fi
 
-judge_kata "$KATA_DIR"
-exit_code=$?
+exit_code=0
+judge_kata "$KATA_DIR" || exit_code=$?
 
 show_progress
 
