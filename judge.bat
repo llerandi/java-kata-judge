@@ -129,39 +129,21 @@ REM ── Judge a single kata directory ─────────────
   java -jar "!JAR!" --classpath "!TMPDIR!" --scan-classpath --disable-banner --details=tree > "!TMPDIR!\output.txt" 2>&1
   set JUNIT_EXIT=!ERRORLEVEL!
 
-  REM Display test results
-  set "PASSED=0"
-  set "FAILED_COUNT=0"
+  REM Display output (tree lines only, skip blank lines)
   for /f "usebackq delims=" %%L in ("!TMPDIR!\output.txt") do (
-    set "LINE=%%L"
-    echo !LINE! | findstr /i "PASSED SUCCESSFUL" >nul && (
-      echo   [ OK ] %%L
-      set /a PASSED+=1
-    )
-    echo !LINE! | findstr /i "FAILED FAILURE" >nul && (
-      echo   [FAIL] %%L
-      set /a FAILED_COUNT+=1
-    )
+    echo   %%L
   )
 
   echo.
   echo --------------------------------------------------
 
-  if "!FAILED_COUNT!"=="0" (
-    if !JUNIT_EXIT! EQU 0 (
-      echo [ OK ] All !PASSED! test(s) passed
-      call :mark_passed "!KATA_NAME!"
-      rmdir /s /q "!TMPDIR!"
-      exit /b 0
-    ) else (
-      echo [FAIL] Tests failed
-      type "!TMPDIR!\output.txt"
-      call :mark_failed "!KATA_NAME!"
-      rmdir /s /q "!TMPDIR!"
-      exit /b 1
-    )
+  if !JUNIT_EXIT! EQU 0 (
+    echo [ OK ] All tests passed
+    call :mark_passed "!KATA_NAME!"
+    rmdir /s /q "!TMPDIR!"
+    exit /b 0
   ) else (
-    echo [FAIL] !FAILED_COUNT! test(s) failed
+    echo [FAIL] Tests failed
     call :mark_failed "!KATA_NAME!"
     rmdir /s /q "!TMPDIR!"
     exit /b 1
