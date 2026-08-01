@@ -1,4 +1,4 @@
-# java-kata-judge
+# JAVA Kata Judge
 
 ![CI](https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yaml/badge.svg)
 ![License](https://img.shields.io/github/license/llerandi/java-kata-judge)
