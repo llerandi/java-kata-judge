@@ -67,12 +67,12 @@ echo --------------------------------------------------
 echo.
 
 if "!FAIL!"=="0" (
-  echo All !PASS! test(s) passed
+  echo All !PASS! tests passed
   echo.
   exit /b 0
 ) else (
   set /a TOTAL=PASS+FAIL
-  echo !FAIL! of !TOTAL! test(s) failed
+  echo !FAIL! of !TOTAL! tests failed
   echo.
   exit /b 1
 )
