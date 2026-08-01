@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+
+  # -- Linux ----------------------------------------------------
+  test-linux:
+    name: Test on Linux
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Download JUnit jar
+        run: |
+          mkdir -p lib
+          curl -L -o lib/junit-platform-console-standalone-1.10.2.jar \
+            https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
+
+      - name: Make scripts executable
+        run: chmod +x judge.sh test.sh
+
+      - name: Run test suite
+        run: ./test.sh
+
+  # -- macOS ----------------------------------------------------
+  test-macos:
+    name: Test on macOS
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Download JUnit jar
+        run: |
+          mkdir -p lib
+          curl -L -o lib/junit-platform-console-standalone-1.10.2.jar \
+            https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
+
+      - name: Make scripts executable
+        run: chmod +x judge.sh test.sh
+
+      - name: Run test suite
+        run: ./test.sh
+
+  # -- Windows --------------------------------------------------
+  test-windows:
+    name: Test on Windows
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Download JUnit jar
+        run: |
+          New-Item -ItemType Directory -Force -Path lib
+          Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar" -OutFile "lib\junit-platform-console-standalone-1.10.2.jar"
+        shell: pwsh
+
+      - name: Run test suite
+        run: .\test.bat
+        shell: cmd
