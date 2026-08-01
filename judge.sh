@@ -244,7 +244,7 @@ show_progress() {
   echo -e "${CYAN}$(printf '%.0s-' {1..50})${RESET}"
 
   for kata in "${all_katas[@]}"; do
-    if printf '%s\n' "${passed_katas[@]}" | grep -qxF "$kata"; then
+    if [[ ${#passed_katas[@]} -gt 0 ]] && printf '%s\n' "${passed_katas[@]}" | grep -qxF "$kata"; then
       echo -e "  ${GREEN}[DONE]${RESET}  $kata"
     else
       echo -e "  ${RED}[    ]${RESET}  $kata"
