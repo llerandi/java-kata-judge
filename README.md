@@ -1,17 +1,20 @@
 # java-kata-judge
 
-![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)
 ![CI](https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yaml/badge.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
-[![Docs](https://img.shields.io/badge/docs-live-blue?style=for-the-badge)](https://llerandi.github.io/java-kata-judge/)
+![License](https://img.shields.io/github/license/llerandi/java-kata-judge)
+![Stars](https://img.shields.io/github/stars/llerandi/java-kata-judge)
+![Last commit](https://img.shields.io/github/last-commit/llerandi/java-kata-judge)
+![Java](https://img.shields.io/badge/java-11%2B-orange)
+[![Docs](https://img.shields.io/badge/live%20site-GitHub%20Pages-blue)](https://llerandi.github.io/java-kata-judge/)
 
 A local kata judge for Java. Point it at a kata directory with a solution and JUnit tests, and it compiles both, runs the tests, and shows a clear pass/fail report. Tracks your progress across katas. Compatible with CI via strict mode.
 
+Live site: [llerandi.github.io/java-kata-judge](https://llerandi.github.io/java-kata-judge/)
+
 The companion tool is [java-runner](https://github.com/llerandi/java-runner), which compiles and runs single Java files without any project structure.
+
+> [!TIP]
+> If you just want to compile and run Java files without any test infrastructure, check out [java-runner](https://github.com/llerandi/java-runner) - a command-line tool that wraps `javac` and `java` into one step, no IDE or build system required.
 
 ---
 
