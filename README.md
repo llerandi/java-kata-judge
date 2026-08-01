@@ -1,0 +1,255 @@
+# java-kata-judge
+
+![Shell Script](https://img.shields.io/badge/shell_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0)
+![CI](https://github.com/llerandi/java-kata-judge/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)
+
+A local kata judge for Java. Point it at a kata directory with a solution and JUnit tests, and it compiles both, runs the tests, and shows a clear pass/fail report. Tracks your progress across katas. Compatible with CI via strict mode.
+
+The companion tool is [java-runner](https://github.com/llerandi/java-runner), which compiles and runs single Java files without any project structure.
+
+---
+
+## How it works
+
+java-kata-judge wraps `javac` and the JUnit Platform Console Standalone jar into a single command. It compiles `Solution.java` and `SolutionTest.java` together into a temporary directory, runs the tests, and reports which ones pass and which fail. It also maintains a `.progress` file that tracks which katas you have fully completed.
+
+No Maven, no Gradle, no IDE required.
+
+---
+
+## Requirements
+
+| Tool | Purpose | Notes |
+|------|---------|-------|
+| Java JDK | Compile and run | Version 11 or higher |
+| Bash | Run `judge.sh` | Version 4+. Linux and macOS only. |
+| JUnit 5 jar | Run tests | Place in `lib/` - see Installation |
+
+> Windows users should use `judge.bat`. Bash is not required on Windows.
+
+> Make sure you have the **JDK** installed, not just the JRE. You can verify with `javac -version`.
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/llerandi/java-kata-judge.git
+cd java-kata-judge
+chmod +x judge.sh
+```
+
+Then download the JUnit Platform Console Standalone jar and place it in `lib/`:
+
+```bash
+mkdir -p lib
+curl -L -o lib/junit-platform-console-standalone-1.10.2.jar \
+  https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
+```
+
+The jar is listed in `.gitignore` so it is not committed to the repository.
+
+---
+
+## Usage
+
+### Linux and macOS
+
+```bash
+# Run a specific kata
+./judge.sh katas/01-fizzbuzz
+
+# Run in strict mode - exits with code 1 if any test fails (useful for CI)
+./judge.sh katas/01-fizzbuzz --strict
+
+# Run all katas and show progress
+./judge.sh --all
+
+# Run all katas in strict mode
+./judge.sh --all --strict
+
+# Show help
+./judge.sh --help
+```
+
+### Windows
+
+```cmd
+judge.bat katas\01-fizzbuzz
+judge.bat katas\01-fizzbuzz --strict
+judge.bat --all
+judge.bat --all --strict
+```
+
+From PowerShell, prefix with `.\`:
+
+```powershell
+.\judge.bat katas\01-fizzbuzz
+.\judge.bat --all --strict
+```
+
+---
+
+## Kata structure
+
+Each kata lives in its own directory under `katas/`. The directory must contain exactly two files:
+
+```
+katas/
+└── 01-fizzbuzz/
+    ├── Solution.java      # Your implementation
+    └── SolutionTest.java  # JUnit 5 tests
+```
+
+The naming convention for directories is `NN-kata-name` where `NN` is a zero-padded number. This keeps the katas sorted in a logical order.
+
+---
+
+## Writing a kata
+
+`Solution.java` contains the class to implement:
+
+```java
+public class Solution {
+
+    public String fizzBuzz(int n) {
+        // TODO: implement
+        return "";
+    }
+}
+```
+
+`SolutionTest.java` contains the JUnit 5 tests:
+
+```java
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class SolutionTest {
+
+    private final Solution solution = new Solution();
+
+    @Test
+    void returnsFizzForMultipleOfThree() {
+        assertEquals("Fizz", solution.fizzBuzz(3));
+    }
+}
+```
+
+---
+
+## Output
+
+When tests fail:
+
+```
+Kata: 01-fizzbuzz
+--------------------------------------------------
+Compiling...
+Compiled successfully
+Running tests...
+
+  FAIL  returnsFizzForMultipleOfThree()
+  FAIL  returnsBuzzForMultipleOfFive()
+  FAIL  returnsFizzBuzzForMultipleOfBoth()
+  FAIL  returnsNumberAsString()
+
+--------------------------------------------------
+4 of 4 test(s) failed
+
+Progress: 0 / 2 kata(s) completed
+--------------------------------------------------
+  [    ]  01-fizzbuzz
+  [    ]  02-palindrome
+```
+
+When all tests pass:
+
+```
+Kata: 01-fizzbuzz
+--------------------------------------------------
+Compiling...
+Compiled successfully
+Running tests...
+
+  PASS  returnsFizzForMultipleOfThree()
+  PASS  returnsBuzzForMultipleOfFive()
+  PASS  returnsFizzBuzzForMultipleOfBoth()
+  PASS  returnsNumberAsString()
+
+--------------------------------------------------
+All 4 test(s) passed
+
+Progress: 1 / 2 kata(s) completed
+--------------------------------------------------
+  [DONE]  01-fizzbuzz
+  [    ]  02-palindrome
+```
+
+---
+
+## Progress tracking
+
+The judge maintains a `.progress` file in the project root. A kata is marked as done when all its tests pass, and unmarked if you run it again and tests fail. The file is listed in `.gitignore` so your local progress is not committed.
+
+---
+
+## Strict mode
+
+Strict mode causes the script to exit with code 1 if any test fails. This makes the judge compatible with CI pipelines.
+
+```bash
+./judge.sh katas/01-fizzbuzz --strict
+echo $?  # 0 if all pass, 1 if any fail
+```
+
+---
+
+## CI pipeline
+
+Every push to `main` or `dev`, and every pull request targeting `main`, triggers the CI pipeline defined in `.github/workflows/ci.yaml`. It runs on Ubuntu, macOS, and Windows in parallel. Each job installs JDK 21, downloads the JUnit jar, and runs all katas in strict mode.
+
+---
+
+## Adding a new kata
+
+1. Create a new directory under `katas/` following the naming convention: `katas/NN-kata-name/`
+2. Add `Solution.java` with the class stub and a doc comment describing the problem
+3. Add `SolutionTest.java` with JUnit 5 tests covering the expected behavior
+4. Run `./judge.sh katas/NN-kata-name` to verify the stub compiles and the tests fail as expected
+
+---
+
+## Project structure
+
+```
+java-kata-judge/
+├── .github/
+│   └── workflows/
+│       └── ci.yaml                  # GitHub Actions CI pipeline
+├── katas/
+│   ├── 01-fizzbuzz/
+│   │   ├── Solution.java           # Implementation stub
+│   │   └── SolutionTest.java       # JUnit 5 tests
+│   └── 02-palindrome/
+│       ├── Solution.java
+│       └── SolutionTest.java
+├── lib/
+│   └── junit-platform-console-standalone-*.jar  # Not committed
+├── .gitattributes
+├── .gitignore
+├── judge.bat                       # Windows script
+├── judge.sh                        # Linux and macOS script
+└── README.md
+```
+
+---
+
+## License
+
+MIT. Free to use, modify, and share.
