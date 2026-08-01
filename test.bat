@@ -21,7 +21,7 @@ if "!EC!"=="0" (
   echo   [ OK ] passing kata: exits 0
   set /a PASS+=1
 ) else (
-  echo   [FAIL] passing kata: exits 0 (got exit code !EC!)
+  echo   [FAIL] passing kata: exits 0
   type "!TLOG!"
   set /a FAIL+=1
 )
@@ -34,7 +34,7 @@ if "!EC!"=="0" (
   echo   [ OK ] passing kata: exits 0 with --strict
   set /a PASS+=1
 ) else (
-  echo   [FAIL] passing kata: exits 0 with --strict (got exit code !EC!)
+  echo   [FAIL] passing kata: exits 0 with --strict
   type "!TLOG!"
   set /a FAIL+=1
 )
@@ -47,7 +47,7 @@ if "!EC!" NEQ "0" (
   echo   [ OK ] failing kata: exits 1 with --strict
   set /a PASS+=1
 ) else (
-  echo   [FAIL] failing kata: exits 1 with --strict (got exit code !EC!)
+  echo   [FAIL] failing kata: exits 1 with --strict
   type "!TLOG!"
   set /a FAIL+=1
 )
@@ -60,7 +60,7 @@ if "!EC!"=="0" (
   echo   [ OK ] failing kata: exits 0 without --strict
   set /a PASS+=1
 ) else (
-  echo   [FAIL] failing kata: exits 0 without --strict (got exit code !EC!)
+  echo   [FAIL] failing kata: exits 0 without --strict
   type "!TLOG!"
   set /a FAIL+=1
 )
@@ -73,7 +73,7 @@ if "!EC!" NEQ "0" (
   echo   [ OK ] missing directory: exits non-zero
   set /a PASS+=1
 ) else (
-  echo   [FAIL] missing directory: exits non-zero (got exit code !EC!)
+  echo   [FAIL] missing directory: exits non-zero
   type "!TLOG!"
   set /a FAIL+=1
 )
