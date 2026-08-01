@@ -8,7 +8,7 @@ on:
 
 jobs:
 
-  # ── Linux ────────────────────────────────────────────────────
+  # -- Linux ----------------------------------------------------
   test-linux:
     name: Test on Linux
     runs-on: ubuntu-latest
@@ -30,12 +30,12 @@ jobs:
             https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
 
       - name: Make scripts executable
-        run: chmod +x judge.sh
+        run: chmod +x judge.sh test.sh
 
-      - name: Run all katas (strict mode)
-        run: ./judge.sh --all --strict
+      - name: Run test suite
+        run: ./test.sh
 
-  # ── macOS ────────────────────────────────────────────────────
+  # -- macOS ----------------------------------------------------
   test-macos:
     name: Test on macOS
     runs-on: macos-latest
@@ -57,12 +57,12 @@ jobs:
             https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar
 
       - name: Make scripts executable
-        run: chmod +x judge.sh
+        run: chmod +x judge.sh test.sh
 
-      - name: Run all katas (strict mode)
-        run: ./judge.sh --all --strict
+      - name: Run test suite
+        run: ./test.sh
 
-  # ── Windows ──────────────────────────────────────────────────
+  # -- Windows --------------------------------------------------
   test-windows:
     name: Test on Windows
     runs-on: windows-latest
@@ -83,5 +83,5 @@ jobs:
           Invoke-WebRequest -Uri "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.10.2/junit-platform-console-standalone-1.10.2.jar" -OutFile "lib\junit-platform-console-standalone-1.10.2.jar"
         shell: pwsh
 
-      - name: Run all katas (strict mode)
-        run: .\judge.bat --all --strict
+      - name: Run test suite
+        run: .\test.bat
