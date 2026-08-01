@@ -104,7 +104,7 @@ exit /b 0
 REM -- Judge a single kata directory --------------------------
 :judge_kata
   set "DIR=%~1"
-  for %%D in ("%DIR%") do set "KATA_NAME=%%~nxD"
+  set "KATA_NAME=%~nx1"
 
   echo.
   echo Kata: !KATA_NAME!
@@ -180,7 +180,7 @@ REM -- Progress tracking --------------------------------------
   if exist "!KATAS_DIR!" (
     for /d %%D in ("!KATAS_DIR!\*") do (
       set /a TOTAL+=1
-      for %%D2 in ("%%D") do set "KN=%%~nxD2"
+      set "KN=%%~nxD"
       if exist "!PROGRESS_FILE!" (
         findstr /x /c:"!KN!" "!PROGRESS_FILE!" >nul 2>&1
         if not errorlevel 1 (
